@@ -1,0 +1,171 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  background: #07111f;
+  color: #eef6ff;
+}
+.game-shell {
+  width: min(980px, 100%);
+  margin: auto;
+  padding: 18px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.subtitle { margin: 5px 0 14px; color: #a9bdd2; }
+button {
+  border: 1px solid #38516b;
+  background: #13253a;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #1d3853; }
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.hud span {
+  background: #102137;
+  border: 1px solid #29415c;
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+#gameWrap { position: relative; }
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b1728;
+  border: 2px solid #36526e;
+  border-radius: 14px;
+  touch-action: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: rgba(3, 10, 18, .88);
+  border-radius: 14px;
+  text-align: center;
+}
+.overlay.hidden { display: none; }
+.overlay-card {
+  max-width: 520px;
+  background: #102137;
+  border: 1px solid #47637f;
+  border-radius: 16px;
+  padding: 24px;
+}
+.overlay h2 { margin-top: 0; }
+.overlay.toast {
+  align-items: flex-start;
+  padding: 14px;
+  background: transparent;
+  pointer-events: none;
+}
+.toast-card {
+  max-width: 360px;
+  padding: 10px 18px;
+  font-size: .82rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+.toast-card h2 { font-size: .95rem; margin: 0 0 4px; }
+.toast-card p { margin: 2px 0; }
+.play-btn {
+  font-size: 2.2rem;
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  border: 4px solid #05101c;
+  background: #1d3853;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0 6px;
+  margin-top: 8px;
+  box-shadow:
+    inset -5px -5px 0 0 #0a1622,
+    inset 5px 5px 0 0 #3a6489,
+    0 7px 0 0 #05101c,
+    0 10px 14px rgba(0,0,0,.45);
+  transform: translateY(0);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.play-btn:hover { background: #234066; }
+.play-btn:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset -5px -5px 0 0 #0a1622,
+    inset 5px 5px 0 0 #3a6489,
+    0 1px 0 0 #05101c;
+}
+.pixel-font { font-family: "Press Start 2P", "Courier New", monospace; }
+.pixel-title {
+  font-size: clamp(.85rem, 3.4vw, 1.3rem);
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+.play-btn-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+}
+.play-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background: #102137;
+  border: 1px solid #47637f;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: .6rem;
+  color: #b8e8ff;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.play-btn-wrap:hover .play-tooltip,
+.play-btn-wrap:focus-within .play-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-12px);
+}
+.sequence {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.sequence button { min-width: 55px; font-size: 1.2rem; }
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-top: 14px;
+}
+.controls h2 { margin: 0 0 5px; font-size: 1.1rem; }
+.controls p { margin: 4px 0; color: #b8c8d8; }
+.touch-controls { text-align: center; min-width: 150px; }
+.touch-controls button { width: 48px; height: 42px; padding: 0; margin: 2px; touch-action: manipulation; }
+#dodgeBtn { width: auto; height: auto; padding: 8px 14px; margin-top: 8px; }
+@media (max-width: 650px) {
+  .controls { flex-direction: column; align-items: stretch; }
+  .touch-controls { order: -1; }
+}

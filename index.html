@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echoes of the Lost Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud">
+      <span>🌍 Level: <b id="level">1</b></span>
+      <span>💎 Crystals: <b id="crystals">0</b></span>
+      <span>⏱️ Oxygen: <b id="time">60</b>s</span>
+      <span>❤️ Health: <b id="health">3</b></span>
+      <span>🔋 Batteries: <b id="batteries">0</b></span>
+      <span>💨 Dodge: <b id="dodge">Ready</b></span>
+      <button id="restartTop">Restart</button>
+    </section>
+
+    <div id="gameWrap">
+      <canvas id="game" width="900" height="520" aria-label="Game area"></canvas>
+      <div id="message" class="overlay hidden"></div>
+    </div>
+
+    <section class="controls">
+      <div>
+        <h2>How to play</h2>
+        <p>Collect 5 💎 crystals, avoid ☄️ meteors, collect 🔋 batteries, solve the Power Core puzzle, then reach 🚀 the spaceship.</p>
+        <p><b>Desktop:</b> Arrow keys or WASD to move, Space to dodge, R to restart the stage. &nbsp; <b>Mobile:</b> use the buttons below.</p>
+      </div>
+      <div class="touch-controls">
+        <button data-key="ArrowUp">▲</button>
+        <div>
+          <button data-key="ArrowLeft">◀</button>
+          <button data-key="ArrowRight">▶</button>
+          <button data-key="ArrowDown">▼</button>
+        </div>
+        <button id="dodgeBtn">💨 Dodge</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
